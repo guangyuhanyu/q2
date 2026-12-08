@@ -1396,77 +1396,7 @@ if(typeof goc==='function'){
 <!-- GY-TOOLS loader v1 · công cụ giáo viên dùng chung (chỉ tải trên máy đã bật ?gv=1) -->
 <script>(function(){try{var q=location.search.match(/[?&]gv=([01])/);if(q)localStorage.setItem('gy-teacher',q[1]);if(localStorage.getItem('gy-teacher')!=='1')return;}catch(e){return;}var s=document.createElement('script');s.src='https://guangyuhanyu.github.io/gy-tools.js?t='+Math.floor(Date.now()/6e5);(document.head||document.documentElement).appendChild(s);})();</script>
 <script>
-window.BAI_NOI = {
-  sach: 'Q2', bai: 16, tieuDe: 'Bài 16: 他正在等他爱人呢。', khung: 'q2',
-  tranh_huongdan: 'Nhìn tranh, dùng đúng cấu trúc ngữ pháp của bài để nói về người trong tranh. Bấm <b>💡 Gợi ý từ</b> nếu chưa nhớ từ, <b>🧭 Dàn bài</b> để biết nên nói theo thứ tự nào. Chuẩn bị xong bấm <b>🎙 Ghi âm</b>.',
-  tranh: [
-    {
-      ten: 'Cả nhà chiều nay · 正在……呢', anh: 'luyen-noi/q2-b16-tranh1.jpg',
-      moTa: 'Phòng khách: người mẹ đang nấu ăn trong bếp; người bố và cô con gái ngồi trên sofa uống trà, nói chuyện vui vẻ.',
-      yeuCau: 'Nói từng người trong tranh đang làm gì (dùng <b>正在……呢</b>), có 1 câu phủ định với <b>没在</b>. Nói 4–5 câu.',
-      tu: [['正在', 'zhèngzài', 'đang'], ['呢', 'ne', '(cuối câu: đang…)'], ['做饭', 'zuò fàn', 'nấu cơm'], ['喝茶', 'hē chá', 'uống trà'], ['聊天儿', 'liáo tiānr', 'nói chuyện'], ['看电视', 'kàn diànshì', 'xem tivi'], ['没在', 'méi zài', 'không đang'], ['女儿', 'nǚ’ér', 'con gái'], ['高兴', 'gāoxìng', 'vui']],
-      dan: [
-        ['Mẹ', '妈妈正在______呢。', 'Māma zhèngzài ______ ne.'],
-        ['Bố và con gái', '爸爸和女儿一边______一边______。', 'Bàba hé nǚ’ér yìbiān ______ yìbiān ______.'],
-        ['Phủ định', '爸爸没在______，他在______呢。', 'Bàba méi zài ______, tā zài ______ ne.'],
-        ['Cảm nhận', '他们都很______。', 'Tāmen dōu hěn ______.']
-      ]
-    },
-    {
-      ten: 'Quán ăn đông khách · 有的……有的……', anh: 'luyen-noi/q2-b16-tranh2.jpg',
-      moTa: 'Một quán ăn đông khách: có người đang ăn, có người đang gọi món, có người đang xếp hàng trả tiền ở quầy, có người vừa bước vào.',
-      yeuCau: 'Miêu tả khách trong quán bằng <b>有的……有的……</b> và <b>正在</b>. Nói 4–5 câu.',
-      tu: [['饭馆', 'fànguǎn', 'quán ăn'], ['顾客', 'gùkè', 'khách hàng'], ['不少', 'bù shǎo', 'không ít'], ['有的', 'yǒude', 'có người'], ['吃饭', 'chī fàn', 'ăn cơm'], ['点菜', 'diǎn cài', 'gọi món'], ['排队', 'páiduì', 'xếp hàng'], ['交钱', 'jiāo qián', 'trả tiền'], ['服务员', 'fúwùyuán', 'phục vụ']],
-      dan: [
-        ['Giới thiệu', '这家饭馆的顾客真______。', 'Zhè jiā fànguǎn de gùkè zhēn ______.'],
-        ['Có người… có người…', '有的正在______，有的正在______，', 'Yǒude zhèngzài ______, yǒude zhèngzài ______,'],
-        ['…còn có người', '有的正在排队______。', 'yǒude zhèngzài páiduì ______.'],
-        ['Phục vụ', '服务员正在______呢。', 'Fúwùyuán zhèngzài ______ ne.']
-      ]
-    },
-    {
-      ten: 'Phố đi bộ · 一边……一边……', anh: 'luyen-noi/q2-b16-tranh3.jpg',
-      moTa: 'Một con phố đông người: một chàng trai đeo tai nghe vừa đi vừa nghe nhạc; hai cô gái vừa đi vừa nói chuyện; một ông cụ đứng xem đồng hồ.',
-      yeuCau: 'Miêu tả người trên phố bằng <b>一边……一边……</b>. Nói 3–4 câu.',
-      tu: [['一边……一边……', 'yìbiān… yìbiān…', 'vừa… vừa…'], ['走', 'zǒu', 'đi'], ['听音乐', 'tīng yīnyuè', 'nghe nhạc'], ['聊天儿', 'liáo tiānr', 'nói chuyện'], ['看', 'kàn', 'nhìn, xem'], ['等', 'děng', 'đợi'], ['人很多', 'rén hěn duō', 'đông người']],
-      dan: [
-        ['Giới thiệu', '这条路上人很______。', 'Zhè tiáo lù shang rén hěn ______.'],
-        ['Chàng trai', '有一个男孩一边______一边______。', 'Yǒu yí ge nánhái yìbiān ______ yìbiān ______.'],
-        ['Hai cô gái', '两个女孩一边______一边______。', 'Liǎng ge nǚhái yìbiān ______ yìbiān ______.'],
-        ['Ông cụ', '那位老人正在______呢。', 'Nà wèi lǎorén zhèngzài ______ ne.']
-      ]
-    }
-  ],
-  cau: [
-    { zh: '这家商店的东西正在打折。', py: 'Zhè jiā shāngdiàn de dōngxi zhèngzài dǎ zhé.', nhom: '正在', tu: [['家', 'jiā', '(lượng từ: cửa hàng)'], ['打折', 'dǎ zhé', 'giảm giá']] },
-    { zh: '商店里顾客真不少。', py: 'Shāngdiàn li gùkè zhēn bù shǎo.', nhom: 'Miêu tả', tu: [['顾客', 'gùkè', 'khách hàng'], ['不少', 'bù shǎo', 'không ít']] },
-    { zh: '有的正在挑东西，有的正在排队交钱。', py: 'Yǒude zhèngzài tiāo dōngxi, yǒude zhèngzài páiduì jiāo qián.', nhom: '有的……有的', tu: [['挑', 'tiāo', 'chọn'], ['排队', 'páiduì', 'xếp hàng'], ['交钱', 'jiāo qián', 'trả tiền']] },
-    { zh: '这位先生正在等他的爱人呢。', py: 'Zhè wèi xiānsheng zhèngzài děng tā de àiren ne.', nhom: '正在……呢', tu: [['先生', 'xiānsheng', 'ông, anh'], ['等', 'děng', 'đợi'], ['爱人', 'àiren', 'vợ/chồng']] },
-    { zh: '小雨最近很忙，他正在找工作。', py: 'Xiǎoyǔ zuìjìn hěn máng, tā zhèngzài zhǎo gōngzuò.', nhom: '正在', tu: [['最近', 'zuìjìn', 'gần đây'], ['找', 'zhǎo', 'tìm'], ['工作', 'gōngzuò', 'việc làm']] },
-    { zh: '听说这家公司正在招聘职员。', py: 'Tīngshuō zhè jiā gōngsī zhèngzài zhāopìn zhíyuán.', nhom: '正在', tu: [['听说', 'tīngshuō', 'nghe nói'], ['招聘', 'zhāopìn', 'tuyển dụng'], ['职员', 'zhíyuán', 'nhân viên']] },
-    { zh: '外边正在下雨。', py: 'Wàibian zhèngzài xià yǔ.', nhom: 'Thời tiết', tu: [['外边', 'wàibian', 'bên ngoài'], ['下雨', 'xià yǔ', 'mưa']] },
-    { zh: '莉莉跟朋友们一边喝咖啡一边聊天儿。', py: 'Lìli gēn péngyoumen yìbiān hē kāfēi yìbiān liáo tiānr.', nhom: '一边……一边', tu: [['一边……一边……', 'yìbiān… yìbiān…', 'vừa… vừa…'], ['聊天儿', 'liáo tiānr', 'nói chuyện']] }
-  ],
-  de_tieuDe: 'Kể chuyện theo 4 tranh',
-  thoiLuong: '60–90 giây',
-  de_huongdan: 'Xem 4 tranh theo thứ tự, mỗi tranh nói 1–2 câu để thành <b>một câu chuyện liền mạch</b>. Cố gắng dùng đủ 3 cấu trúc của bài: <b>正在……呢</b>, <b>有的……有的……</b>, <b>一边……一边……</b>. Chuẩn bị xong bấm <b>🎙 Ghi âm</b> và kể liền một mạch.',
-  maxDeTai: 120,
-  de: [
-    {
-      ten: 'Đi siêu thị ngày giảm giá', zh: '超市正在打折',
-      anh: 'luyen-noi/q2-b16-ke.jpg',
-      moTa: 'Bốn ô tranh: (1) siêu thị đang giảm giá, rất đông người; (2) trong siêu thị có người chọn đồ, có người xếp hàng trả tiền; (3) Tiểu Vũ và mẹ vừa chọn đồ vừa nói chuyện; (4) bố không mua gì, đứng đợi hai mẹ con ở cửa.',
-      mota: 'Kể lại chuyện nhà Tiểu Vũ (小雨) đi siêu thị vào ngày giảm giá.',
-      tu: [['星期六', 'xīngqīliù', 'thứ Bảy'], ['超市', 'chāoshì', 'siêu thị'], ['打折', 'dǎ zhé', 'giảm giá'], ['顾客', 'gùkè', 'khách hàng'], ['挑东西', 'tiāo dōngxi', 'chọn đồ'], ['排队', 'páiduì', 'xếp hàng'], ['交钱', 'jiāo qián', 'trả tiền'], ['门口', 'ménkǒu', 'cửa'], ['等', 'děng', 'đợi']],
-      suon: [
-        ['Tranh 1', '星期六上午，超市的东西正在______。', 'Xīngqīliù shàngwǔ, chāoshì de dōngxi zhèngzài ______.'],
-        ['Tranh 2', '超市里顾客真______，有的正在______，有的正在______。', 'Chāoshì li gùkè zhēn ______, yǒude zhèngzài ______, yǒude zhèngzài ______.'],
-        ['Tranh 3', '小雨和妈妈一边______一边______。', 'Xiǎoyǔ hé māma yìbiān ______ yìbiān ______.'],
-        ['Tranh 4', '爸爸没在______，他正在门口______她们呢。', 'Bàba méi zài ______, tā zhèngzài ménkǒu ______ tāmen ne.']
-      ]
-    }
-  ]
-};
+window.BAI_NOI = {"sach": "Q2", "bai": 16, "tieuDe": "Bài 16: 他正在等他爱人呢。", "khung": "q2", "tranh_huongdan": "Nhìn tranh, dùng đúng cấu trúc ngữ pháp của bài để nói về người trong tranh. Bấm <b>💡 Gợi ý từ</b> nếu chưa nhớ từ, <b>🧭 Dàn bài</b> để biết nên nói theo thứ tự nào. Chuẩn bị xong bấm <b>🎙 Ghi âm</b>.", "tranh": [{"ten": "Cả nhà chiều nay · <ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>……<ruby>呢<rt>ne</rt></ruby>", "anh": "luyen-noi/q2-b16-tranh1.jpg", "moTa": "Phòng khách: người mẹ đang nấu ăn trong bếp; người bố và cô con gái ngồi trên sofa uống trà, nói chuyện vui vẻ.", "yeuCau": "Nói từng người trong tranh đang làm gì (dùng <b><ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>……<ruby>呢<rt>ne</rt></ruby></b>), có 1 câu phủ định với <b><ruby>没<rt>méi</rt></ruby><ruby>在<rt>zài</rt></ruby></b>. Nói 4–5 câu.", "tu": [["正在", "zhèngzài", "đang"], ["呢", "ne", "(cuối câu: đang…)"], ["做饭", "zuò fàn", "nấu cơm"], ["喝茶", "hē chá", "uống trà"], ["聊天儿", "liáo tiānr", "nói chuyện"], ["看电视", "kàn diànshì", "xem tivi"], ["没在", "méi zài", "không đang"], ["女儿", "nǚ’ér", "con gái"], ["高兴", "gāoxìng", "vui"]], "dan": [["Mẹ", "妈妈正在______呢。", "Māma zhèngzài ______ ne."], ["Bố và con gái", "爸爸和女儿一边______一边______。", "Bàba hé nǚ’ér yìbiān ______ yìbiān ______."], ["Phủ định", "爸爸没在______，他在______呢。", "Bàba méi zài ______, tā zài ______ ne."], ["Cảm nhận", "他们都很______。", "Tāmen dōu hěn ______."]]}, {"ten": "Quán ăn đông khách · <ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>……<ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>……", "anh": "luyen-noi/q2-b16-tranh2.jpg", "moTa": "Một quán ăn đông khách: có người đang ăn, có người đang gọi món, có người đang xếp hàng trả tiền ở quầy, có người vừa bước vào.", "yeuCau": "Miêu tả khách trong quán bằng <b><ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>……<ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>……</b> và <b><ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby></b>. Nói 4–5 câu.", "tu": [["饭馆", "fànguǎn", "quán ăn"], ["顾客", "gùkè", "khách hàng"], ["不少", "bù shǎo", "không ít"], ["有的", "yǒude", "có người"], ["吃饭", "chī fàn", "ăn cơm"], ["点菜", "diǎn cài", "gọi món"], ["排队", "páiduì", "xếp hàng"], ["交钱", "jiāo qián", "trả tiền"], ["服务员", "fúwùyuán", "phục vụ"]], "dan": [["Giới thiệu", "这家饭馆的顾客真______。", "Zhè jiā fànguǎn de gùkè zhēn ______."], ["Có người… có người…", "有的正在______，有的正在______，", "Yǒude zhèngzài ______, yǒude zhèngzài ______,"], ["…còn có người", "有的正在排队______。", "yǒude zhèngzài páiduì ______."], ["Phục vụ", "服务员正在______呢。", "Fúwùyuán zhèngzài ______ ne."]]}, {"ten": "Phố đi bộ · <ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>……<ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>……", "anh": "luyen-noi/q2-b16-tranh3.jpg", "moTa": "Một con phố đông người: một chàng trai đeo tai nghe vừa đi vừa nghe nhạc; hai cô gái vừa đi vừa nói chuyện; một ông cụ đứng xem đồng hồ.", "yeuCau": "Miêu tả người trên phố bằng <b><ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>……<ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>……</b>. Nói 3–4 câu.", "tu": [["一边……一边……", "yìbiān… yìbiān…", "vừa… vừa…"], ["走", "zǒu", "đi"], ["听音乐", "tīng yīnyuè", "nghe nhạc"], ["聊天儿", "liáo tiānr", "nói chuyện"], ["看", "kàn", "nhìn, xem"], ["等", "děng", "đợi"], ["人很多", "rén hěn duō", "đông người"]], "dan": [["Giới thiệu", "这条路上人很______。", "Zhè tiáo lù shang rén hěn ______."], ["Chàng trai", "有一个男孩一边______一边______。", "Yǒu yí ge nánhái yìbiān ______ yìbiān ______."], ["Hai cô gái", "两个女孩一边______一边______。", "Liǎng ge nǚhái yìbiān ______ yìbiān ______."], ["Ông cụ", "那位老人正在______呢。", "Nà wèi lǎorén zhèngzài ______ ne."]]}], "cau": [{"zh": "这家商店的东西正在打折。", "py": "Zhè jiā shāngdiàn de dōngxi zhèngzài dǎ zhé.", "nhom": "<ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>", "tu": [["家", "jiā", "(lượng từ: cửa hàng)"], ["打折", "dǎ zhé", "giảm giá"]]}, {"zh": "商店里顾客真不少。", "py": "Shāngdiàn li gùkè zhēn bù shǎo.", "nhom": "Miêu tả", "tu": [["顾客", "gùkè", "khách hàng"], ["不少", "bù shǎo", "không ít"]]}, {"zh": "有的正在挑东西，有的正在排队交钱。", "py": "Yǒude zhèngzài tiāo dōngxi, yǒude zhèngzài páiduì jiāo qián.", "nhom": "<ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>……<ruby>有<rt>yǒu</rt></ruby><ruby>的<rt>de</rt></ruby>", "tu": [["挑", "tiāo", "chọn"], ["排队", "páiduì", "xếp hàng"], ["交钱", "jiāo qián", "trả tiền"]]}, {"zh": "这位先生正在等他的爱人呢。", "py": "Zhè wèi xiānsheng zhèngzài děng tā de àiren ne.", "nhom": "<ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>……<ruby>呢<rt>ne</rt></ruby>", "tu": [["先生", "xiānsheng", "ông, anh"], ["等", "děng", "đợi"], ["爱人", "àiren", "vợ/chồng"]]}, {"zh": "小雨最近很忙，他正在找工作。", "py": "Xiǎoyǔ zuìjìn hěn máng, tā zhèngzài zhǎo gōngzuò.", "nhom": "<ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>", "tu": [["最近", "zuìjìn", "gần đây"], ["找", "zhǎo", "tìm"], ["工作", "gōngzuò", "việc làm"]]}, {"zh": "听说这家公司正在招聘职员。", "py": "Tīngshuō zhè jiā gōngsī zhèngzài zhāopìn zhíyuán.", "nhom": "<ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby>", "tu": [["听说", "tīngshuō", "nghe nói"], ["招聘", "zhāopìn", "tuyển dụng"], ["职员", "zhíyuán", "nhân viên"]]}, {"zh": "外边正在下雨。", "py": "Wàibian zhèngzài xià yǔ.", "nhom": "Thời tiết", "tu": [["外边", "wàibian", "bên ngoài"], ["下雨", "xià yǔ", "mưa"]]}, {"zh": "莉莉跟朋友们一边喝咖啡一边聊天儿。", "py": "Lìli gēn péngyoumen yìbiān hē kāfēi yìbiān liáo tiānr.", "nhom": "<ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>……<ruby>一<rt>yì</rt></ruby><ruby>边<rt>biān</rt></ruby>", "tu": [["一边……一边……", "yìbiān… yìbiān…", "vừa… vừa…"], ["聊天儿", "liáo tiānr", "nói chuyện"]]}], "de_tieuDe": "Kể chuyện theo 4 tranh", "thoiLuong": "60–90 giây", "de_huongdan": "Xem 4 tranh theo thứ tự, mỗi tranh nói 1–2 câu để thành <b>một câu chuyện liền mạch</b>. Cố gắng dùng đủ 3 cấu trúc của bài: <b>正在……呢</b>, <b>有的……有的……</b>, <b>一边……一边……</b>. Chuẩn bị xong bấm <b>🎙 Ghi âm</b> và kể liền một mạch.", "maxDeTai": 120, "de": [{"ten": "Đi siêu thị ngày giảm giá", "zh": "<ruby>超<rt>chāo</rt></ruby><ruby>市<rt>shì</rt></ruby><ruby>正<rt>zhèng</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>打<rt>dǎ</rt></ruby><ruby>折<rt>zhé</rt></ruby>", "anh": "luyen-noi/q2-b16-ke.jpg", "moTa": "Bốn ô tranh: (1) siêu thị đang giảm giá, rất đông người; (2) trong siêu thị có người chọn đồ, có người xếp hàng trả tiền; (3) Tiểu Vũ và mẹ vừa chọn đồ vừa nói chuyện; (4) bố không mua gì, đứng đợi hai mẹ con ở cửa.", "mota": "Kể lại chuyện nhà Tiểu Vũ (小雨) đi siêu thị vào ngày giảm giá.", "tu": [["星期六", "xīngqīliù", "thứ Bảy"], ["超市", "chāoshì", "siêu thị"], ["打折", "dǎ zhé", "giảm giá"], ["顾客", "gùkè", "khách hàng"], ["挑东西", "tiāo dōngxi", "chọn đồ"], ["排队", "páiduì", "xếp hàng"], ["交钱", "jiāo qián", "trả tiền"], ["门口", "ménkǒu", "cửa"], ["等", "děng", "đợi"]], "suon": [["Tranh 1", "星期六上午，超市的东西正在______。", "Xīngqīliù shàngwǔ, chāoshì de dōngxi zhèngzài ______."], ["Tranh 2", "超市里顾客真______，有的正在______，有的正在______。", "Chāoshì li gùkè zhēn ______, yǒude zhèngzài ______, yǒude zhèngzài ______."], ["Tranh 3", "小雨和妈妈一边______一边______。", "Xiǎoyǔ hé māma yìbiān ______ yìbiān ______."], ["Tranh 4", "爸爸没在______，他正在门口______她们呢。", "Bàba méi zài ______, tā zhèngzài ménkǒu ______ tāmen ne."]]}]};
 
 (function(){
   var lop=document.getElementById('tabLop'), tn=document.getElementById('tabNoi'), pg=document.querySelector('.progress-wrap');
@@ -1480,7 +1410,7 @@ window.BAI_NOI = {
   if(/noi/.test(location.hash))mo('noi');
 })();
 </script>
-<script src="../lop/noi/luyen-noi.js?v=6"></script>
+<script src="../lop/noi/luyen-noi.js?v=8"></script>
 <script id="gy-fit-js">
 (function(){
   function hs(){return [].slice.call(document.querySelectorAll('h1')).filter(function(h){return !h.closest('header,.banner,.gy-banner')&&h.offsetParent!==null})}
