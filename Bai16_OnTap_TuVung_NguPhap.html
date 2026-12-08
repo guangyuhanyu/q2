@@ -506,6 +506,7 @@ footer.credit{max-width:852px;margin:14px auto 0;text-align:center;font:500 14px
 @media(max-width:560px){.gy-tab{font-size:14px;padding:9px 8px}.gy-tab small{font-size:11.5px}}
 #luyenNoi{--xanh-duong:#3f5c66;--vang:#cf3d2f;--cam-vien:#e2d9cc;--muc:#2c3a3f;--muc-nhat:#5c6f75}
 #luyenNoi .part-head h2{margin:0}
+body.gy-tab-noi .gy-nut-py{bottom:96px!important}
 @media print{.gy-tabs{display:none}}
 </style>
 </head>
@@ -1458,7 +1459,7 @@ window.BAI_NOI = {
   var lop=document.getElementById('tabLop'), tn=document.getElementById('tabNoi'), pg=document.querySelector('.progress-wrap');
   function mo(t){
     var noi=t==='noi';
-    lop.style.display=noi?'none':''; tn.style.display=noi?'':'none'; if(pg) pg.style.display=noi?'none':'';
+    lop.style.display=noi?'none':''; tn.style.display=noi?'':'none'; if(pg) pg.style.display=noi?'none':''; document.body.classList.toggle('gy-tab-noi',noi);
     document.querySelectorAll('.gy-tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
     try{history.replaceState(null,'',noi?'#noi':location.pathname+location.search)}catch(e){}
   }
