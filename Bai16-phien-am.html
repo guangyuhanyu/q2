@@ -197,6 +197,35 @@ body.bai-body{margin:0;background:#d2e6e7}
 }
 .gy-fit{display:inline-block;max-width:100%;vertical-align:top}
 </style>
+<style id="gy-nghe-css">
+.gyn-an{display:none!important}
+.gyn-moc{display:block;height:0;overflow:hidden}
+#gynNut{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--gyn,#3f5c66);color:#fff;font-size:21px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;padding:0;opacity:.92}
+#gynNut:hover{opacity:1}
+#gynNut i{position:absolute;right:-3px;top:-3px;font:700 10px/1 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;background:#fff;color:var(--gyn,#3f5c66);border:1.5px solid var(--gyn,#3f5c66);border-radius:6px;padding:2px 4px}
+@media(hover:none){#gynNut i{display:none}}
+#gynKhung{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:61;width:min(380px,calc(100vw - 28px));background:rgba(255,253,249,.97);border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:10px 12px 12px;font:500 14px/1.35 "Be Vietnam Pro",system-ui,sans-serif;color:#2c3a3f;transform:translateY(12px);opacity:0;pointer-events:none;transition:.18s}
+#gynKhung.mo{transform:none;opacity:1;pointer-events:auto}
+#gynKhung .gt{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#gynKhung .gt b{flex:1;font-weight:700;color:var(--gyn,#3f5c66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gynKhung .gt button{border:0;background:none;font-size:15px;cursor:pointer;color:#7a8a90;padding:4px 6px;border-radius:8px}
+#gynKhung .gt button:hover{background:rgba(0,0,0,.06)}
+#gynKhung .dk{display:flex;align-items:center;gap:8px}
+#gynKhung .dk button{border:0;cursor:pointer;border-radius:999px;font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:8px 10px;background:rgba(0,0,0,.06);color:#2c3a3f}
+#gynKhung .dk button.pp{width:42px;height:42px;padding:0;font-size:17px;background:var(--gyn,#3f5c66);color:#fff}
+#gynKhung .tg{font-size:12px;color:#5c6f75;min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+#gynKhung .thanh{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+#gynKhung .thanh:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(0,0,0,.12)}
+#gynKhung .thanh s{position:absolute;left:0;top:9px;height:4px;border-radius:4px;background:var(--gyn,#3f5c66);width:0}
+#gynKhung .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+#gynKhung .ds button{border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:999px;font:500 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;padding:5px 9px;cursor:pointer;color:#2c3a3f}
+#gynKhung .ds button.on{background:var(--gyn,#3f5c66);border-color:var(--gyn,#3f5c66);color:#fff}
+#gynKhung iframe{width:100%;height:132px;border:0;border-radius:10px;background:#fff;display:block}
+#gynKhung .meo{margin-top:7px;font-size:11.5px;color:#7a8a90}
+@media(hover:none){#gynKhung .meo{display:none}}
+@media (hover:none) and (pointer:coarse){#gynKhung iframe{height:100px}}
+@media print{#gynNut,#gynKhung{display:none!important}}
+</style>
 </head>
 <body class="bai-body">
 <div class="bai-bg"></div>
@@ -371,6 +400,114 @@ baiRuntime(document.getElementById("bai"),null);</script>
     }
     return w.apply(document, arguments.length === 1 ? [h] : arguments);
   };
+})();
+</script>
+<script id="gy-nghe-js">
+(function(){
+  function khoi(){
+    if(document.getElementById('gynNut')) return;
+    var ds=[];
+    document.querySelectorAll('iframe[src*="drive.google.com/file/d/"]').forEach(function(f){
+      var m=f.src.match(/\/file\/d\/([\w-]+)/); if(!m) return;
+      var hop=f.closest('.aud,.drv,.drive')||f;
+      var nhan=hop.querySelector('span,.ten'); var ten=(nhan?nhan.textContent:'Nghe').replace(/🎧\s*/,'').trim()||'Nghe';
+      if(/^nghe$/i.test(ten)){ var el=hop, hd=null;
+        while(el&&!hd){ var p=el.previousElementSibling; while(p&&!/^H[1-4]$/.test(p.tagName)) p=p.previousElementSibling; if(p) hd=p; else el=el.parentElement; }
+        if(hd){ var c=hd.cloneNode(true); c.querySelectorAll('rt').forEach(function(r){r.remove()}); var tx=c.textContent.replace(/\s+/g,' ').trim(); if(tx) ten='Nghe · '+tx.slice(0,24); } }
+      var moc=document.createElement('span'); moc.className='gyn-moc'; hop.parentNode.insertBefore(moc,hop);
+      hop.classList.add('gyn-an'); f.removeAttribute('src'); f.dataset.gynId=m[1];
+      ds.push({id:m[1],ten:ten,moc:moc});
+    });
+    if(!ds.length) return;
+    // màu theo quyển
+    var b1=document.querySelector('.banner .b1,.gy-banner .b1,h1');
+    if(b1) document.documentElement.style.setProperty('--gyn',getComputedStyle(b1).color);
+    var nut=document.createElement('button'); nut.id='gynNut'; nut.type='button'; nut.title='Bấm Q để mở/ẩn khung nghe'; nut.setAttribute('aria-label','Khung nghe'); nut.innerHTML='🎧<i>Q</i>';
+    var k=document.createElement('div'); k.id='gynKhung'; k.setAttribute('role','dialog'); k.setAttribute('aria-label','Nghe');
+    document.body.appendChild(k); document.body.appendChild(nut);
+    // tránh đè nút có sẵn ở góc phải dưới
+    var ke=document.querySelector('.pytog,.gy-nut-py');
+    if(ke){ var r=ke.getBoundingClientRect(); if(r.width){ nut.style.bottom='calc('+(window.innerHeight-r.top+10)+'px)'; k.style.bottom=(window.innerHeight-r.top+68)+'px'; } }
+    var AU=new Audio(); AU.preload='none';
+    var cur=-1, cheDo='au', an=null;
+    try{ if(localStorage.getItem('gyn-dr')==='1') cheDo='dr'; }catch(_){}
+    function src(id,lan){ if(window.GYN_SRC) return window.GYN_SRC(id,lan); return lan?'https://drive.google.com/uc?export=download&id='+id:'https://drive.usercontent.google.com/download?id='+id+'&export=download'; }
+    function tg(s){ if(!isFinite(s)) return '--:--'; s=Math.floor(s); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+    function ve(){
+      var t=ds[cur]||{ten:'Nghe'};
+      var h='<div class="gt"><b>🎧 '+t.ten+'</b><button type="button" data-a="dong" title="Ẩn (Q)">✕</button></div>';
+      if(cheDo==='au') h+='<div class="dk"><button type="button" class="pp" data-a="pp" aria-label="Phát/dừng">'+(AU.paused?'▶':'❚❚')+'</button><button type="button" data-a="lui">−5s</button><div class="thanh" data-a="tua"><s></s></div><button type="button" data-a="toi">+5s</button><span class="tg"></span></div>';
+      else h+='<iframe allow="autoplay" title="Nghe" src="https://drive.google.com/file/d/'+t.id+'/preview"></iframe>';
+      if(ds.length>1){ h+='<div class="ds">'; ds.forEach(function(d,i){ h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'">'+d.ten+'</button>'; }); h+='</div>'; }
+      h+=cheDo==='au'?'<div class="meo">Q: phát/dừng · Shift+Q: file kế · , . tua 5 giây · Esc: ẩn</div>':'<div class="meo">Q: mở/ẩn khung nghe · Shift+Q: file kế · Esc: ẩn</div>';
+      k.innerHTML=h; capNhat();
+    }
+    function capNhat(){
+      if(cheDo!=='au') return;
+      var s=k.querySelector('.thanh s'), t=k.querySelector('.tg'), p=k.querySelector('.pp');
+      if(s) s.style.width=(AU.duration?AU.currentTime/AU.duration*100:0)+'%';
+      if(t) t.textContent=tg(AU.currentTime)+' / '+tg(AU.duration);
+      if(p) p.textContent=AU.paused?'▶':'❚❚';
+    }
+    ['timeupdate','loadedmetadata','play','pause','ended'].forEach(function(e){AU.addEventListener(e,capNhat)});
+    AU.addEventListener('pause',function(){ henAn(7000); });
+    AU.addEventListener('play',function(){ clearTimeout(an); });
+    AU.addEventListener('error',function(){
+      if(cheDo!=='au'||cur<0||!AU.getAttribute('src')) return;
+      if(!AU.dataset.lan){ AU.dataset.lan='1'; AU.src=src(ds[cur].id,1); AU.play().catch(function(){}); return; }
+      cheDo='dr'; try{localStorage.setItem('gyn-dr','1')}catch(_){} AU.removeAttribute('src'); ve(); /* Safari không phát được → dùng khung Drive */
+    });
+    function mo(){ clearTimeout(an); k.classList.add('mo'); }
+    function dong(){ clearTimeout(an); k.classList.remove('mo'); }
+    function dangMo(){ return k.classList.contains('mo'); }
+    function henAn(ms){ clearTimeout(an); an=setTimeout(function(){ if(cheDo==='au'&&AU.paused) dong(); },ms); }
+    function phanDangXem(){
+      var line=window.innerHeight*0.45, i=0;
+      ds.forEach(function(d,j){ if(d.moc.getBoundingClientRect().top<=line) i=j; });
+      return i;
+    }
+    function nap(i,phat){
+      cur=i; delete AU.dataset.lan;
+      if(cheDo==='au'){ AU.src=src(ds[i].id,0); if(phat) AU.play().catch(function(){}); }
+      ve(); mo();
+    }
+    function q(){
+      var i=phanDangXem();
+      if(cheDo!=='au'){ if(dangMo()) dong(); else if(i===cur) mo(); else nap(i,false); return; }
+      if(!AU.paused){ AU.pause(); return; }
+      if(i!==cur||!AU.getAttribute('src')) nap(i,true); else { mo(); AU.play().catch(function(){}); }
+    }
+    function ke(){ nap(((cur<0?0:cur)+1)%ds.length,true); }
+    function tua(d){ if(cheDo!=='au'||cur<0) return; mo(); AU.currentTime=Math.max(0,Math.min(AU.duration||1e9,AU.currentTime+d)); if(AU.paused) henAn(6000); }
+    nut.addEventListener('click',function(){
+      if(dangMo()){ dong(); return; }
+      var i=phanDangXem();
+      if(i===cur&&(cheDo!=='au'||AU.getAttribute('src'))) { mo(); if(cheDo==='au'&&AU.paused) henAn(9000); return; }
+      nap(i,false); if(cheDo==='au') henAn(9000);
+    });
+    var keo=false;
+    function tuaTai(e){ var b=k.querySelector('.thanh'); if(!b||!AU.duration) return; var r=b.getBoundingClientRect(); AU.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*AU.duration; capNhat(); }
+    k.addEventListener('pointerdown',function(e){
+      var b=e.target.closest('[data-a],[data-i]'); if(!b) return;
+      if(b.dataset.i){ nap(+b.dataset.i,cheDo==='au'); return; }
+      var a=b.dataset.a;
+      if(a==='dong') dong();
+      else if(a==='pp'){ if(AU.paused) AU.play().catch(function(){}); else AU.pause(); }
+      else if(a==='lui') tua(-5); else if(a==='toi') tua(5);
+      else if(a==='tua'){ keo=true; try{b.setPointerCapture(e.pointerId)}catch(_){} tuaTai(e); }
+    });
+    k.addEventListener('pointermove',function(e){ if(keo) tuaTai(e); });
+    k.addEventListener('pointerup',function(){ keo=false; });
+    document.addEventListener('keydown',function(e){
+      var t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if(e.metaKey||e.ctrlKey||e.altKey) return;
+      if(e.code==='KeyQ'){ e.preventDefault(); if(e.shiftKey) ke(); else q(); }
+      else if(e.code==='Comma'&&dangMo()){ e.preventDefault(); tua(-5); }
+      else if(e.code==='Period'&&dangMo()){ e.preventDefault(); tua(5); }
+      else if(e.code==='Escape'&&dangMo()){ dong(); }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',khoi); else khoi();
 })();
 </script>
 </body>
