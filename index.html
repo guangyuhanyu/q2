@@ -190,6 +190,7 @@ footer.gyf .gyf-in{padding-top:14px!important;padding-bottom:16px!important}
     <nav class="muc-luc">
       <a class="muc" href="#bai-hoc"><span class="chu">课</span><span class="giua"><div class="ten">Bài học</div><div class="ta">Bài khóa có phiên âm, từ mới, ngữ pháp và bài tập trong sách</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
       <a class="muc" href="#bai-tap"><span class="chu">练</span><span class="giua"><div class="ten">Bài tập</div><div class="ta">Ôn tập từ vựng và ngữ pháp theo từng bài</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
+      <a class="muc" href="#chu-han"><span class="chu">字</span><span class="giua"><div class="ten">Nhận diện chữ Hán</div><div class="ta">Bộ thủ, ghép chữ, chữ dễ nhầm, nghe – đọc theo từng bài</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
       <a class="muc" href="#on-tap"><span class="chu">总</span><span class="giua"><div class="ten">Ôn tập tổng hợp</div><div class="ta">Ôn từ vựng, ngữ pháp, bài tập tổng hợp và 5 đề tài luyện nói (Bài 16–30)</div></span><span class="so">2 mục</span><span class="mui">→</span></a>
       <a class="muc" href="TrongDiemNguPhap_PhanBiet.html" data-u="T16_30"><span class="chu">辨</span><span class="giua"><div class="ten">Ngữ pháp trọng điểm</div><div class="ta">Phân biệt các điểm ngữ pháp dễ nhầm lẫn</div></span><span class="mui">→</span></a>
     </nav>
@@ -209,6 +210,14 @@ footer.gyf .gyf-in{padding-top:14px!important;padding-bottom:16px!important}
     <div class="dau-muc"><span class="han">练</span><h2>Bài tập</h2></div>
     <p class="ghi">Chọn một bài để ôn tập từ vựng và ngữ pháp.</p>
     <div class="ds" id="ds-bai-tap"></div>
+  </section>
+
+  <!-- ===== NHẬN DIỆN CHỮ HÁN ===== -->
+  <section id="man-chu-han" hidden>
+    <a class="lui" href="#" role="button">← Quay lại</a>
+    <div class="dau-muc"><span class="han">字</span><h2>Nhận diện chữ Hán</h2></div>
+    <p class="ghi">Nhìn chữ – đọc đúng – hiểu nghĩa. Chọn một bài để luyện.</p>
+    <div class="ds" id="ds-chu-han"></div>
   </section>
 
   <!-- ===== ÔN TẬP TỔNG HỢP ===== -->
@@ -264,8 +273,9 @@ function veDanhSach(id, tenFile, boQua){
 }
 veDanhSach('ds-bai-hoc', FILE_BAI_HOC, CHUA_CO_BAI_HOC);
 veDanhSach('ds-bai-tap', FILE_BAI_TAP);
+veDanhSach('ds-chu-han', n => `Q2-Bai${n}-nhan-dien-chu-han.html`);
 
-const MAN = {'':'man-chinh', '#bai-hoc':'man-bai-hoc', '#bai-tap':'man-bai-tap', '#on-tap':'man-on-tap'};
+const MAN = {'':'man-chinh', '#bai-hoc':'man-bai-hoc', '#bai-tap':'man-bai-tap', '#chu-han':'man-chu-han', '#on-tap':'man-on-tap'};
 function hienMan(){
   const dich = MAN[location.hash] || 'man-chinh';
   Object.values(MAN).forEach(id => { document.getElementById(id).hidden = (id !== dich); });
