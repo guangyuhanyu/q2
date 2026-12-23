@@ -42,6 +42,7 @@ body{margin:0;background:#d2e6e7}
 .bai .muc:nth-child(3) .chu{background:#3f7d68}  /* 竹青 – xanh trúc */
 .bai .muc:nth-child(4) .chu{background:#a8742c}  /* 赭石 – vàng đất */
 .bai .muc:nth-child(5) .chu{background:#7d3f5e}  /* 绛紫 – tím mận */
+#man-on-tap .bai-muc .stt{min-width:66px}
 .bai .muc .ten{font-weight:700;font-size:19px;line-height:1.3;color:var(--tieu-de)}
 .bai .muc .ta{font-size:14.5px;line-height:1.45;color:#27424d;margin-top:2px}
 .bai .muc .so{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:var(--tieu-de);background:var(--soc);border-radius:999px;padding:5px 11px;white-space:nowrap}
@@ -198,7 +199,7 @@ footer.gyf{background:linear-gradient(180deg,rgba(10,64,79,0) 0%,rgba(10,64,79,.
       <a class="muc" href="#bai-hoc"><span class="chu">课</span><span class="giua"><div class="ten">Bài học</div><div class="ta">Bài khóa có phiên âm, từ mới, ngữ pháp và bài tập trong sách</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
       <a class="muc" href="#bai-tap"><span class="chu">练</span><span class="giua"><div class="ten">Bài tập</div><div class="ta">Ôn tập từ vựng và ngữ pháp theo từng bài</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
       <a class="muc" href="#chu-han"><span class="chu">字</span><span class="giua"><div class="ten">Nhận diện chữ Hán</div><div class="ta">Bộ thủ, ghép chữ, chữ dễ nhầm, nghe – đọc theo từng bài</div></span><span class="so">15 bài</span><span class="mui">→</span></a>
-      <a class="muc" href="#on-tap"><span class="chu">总</span><span class="giua"><div class="ten">Ôn tập tổng hợp</div><div class="ta">Ôn từ vựng, ngữ pháp, ngữ pháp trọng điểm và 5 đề tài luyện nói (Bài 16–30)</div></span><span class="so">3 mục</span><span class="mui">→</span></a>
+      <a class="muc" href="#on-tap"><span class="chu">总</span><span class="giua"><div class="ten">Ôn tập tổng hợp</div><div class="ta">Từ vựng, ngữ pháp, ngữ pháp trọng điểm, luyện tập và 5 đề tài luyện nói (Bài 16–30)</div></span><span class="so">5 mục</span><span class="mui">→</span></a>
       <a class="muc" href="kiem-tra-cuoi-quyen.html" data-u="T16_30"><span class="chu">考</span><span class="giua"><div class="ten">Kiểm tra cuối quyển</div><div class="ta">Đề thi thử 45 phút · Máy chấm điểm · Bài 16–30</div></span><span class="mui">→</span></a>
     </nav>
   </section>
@@ -233,11 +234,15 @@ footer.gyf{background:linear-gradient(180deg,rgba(10,64,79,0) 0%,rgba(10,64,79,.
     <div class="dau-muc"><span class="han">总</span><h2>Ôn tập tổng hợp</h2></div>
     <p class="ghi">Ôn tập cuối khóa Bài 16 – Bài 30.</p>
     <div class="ds">
-      <a class="bai-muc" href="OnTapTongHop_Bai16-30.html" data-u="T16_30"><span class="stt"><b>温</b>Ôn</span>
-        <span><div class="hz" lang="zh">综合复习</div><div class="vn">Ôn từ vựng · Ôn ngữ pháp · Bài tập tổng hợp</div></span><span class="mui">→</span></a>
-      <a class="bai-muc" href="TrongDiemNguPhap_PhanBiet.html" data-u="T16_30"><span class="stt"><b>辨</b>Ngữ pháp</span>
+      <a class="bai-muc" href="OnTapTongHop_Bai16-30.html#tu-vung" data-u="T16_30"><span class="stt"><b>词</b>Từ vựng</span>
+        <span><div class="hz" lang="zh">词汇复习</div><div class="vn">Ôn từ vựng · Flashcard, tìm kiếm, rút ngẫu nhiên</div></span><span class="mui">→</span></a>
+      <a class="bai-muc" href="OnTapTongHop_Bai16-30.html#ngu-phap" data-u="T16_30"><span class="stt"><b>法</b>Ngữ pháp</span>
+        <span><div class="hz" lang="zh">语法复习</div><div class="vn">Ôn ngữ pháp · Công thức, ví dụ, rút ngẫu nhiên</div></span><span class="mui">→</span></a>
+      <a class="bai-muc" href="TrongDiemNguPhap_PhanBiet.html" data-u="T16_30"><span class="stt"><b>辨</b>Phân biệt</span>
         <span><div class="hz" lang="zh">语法辨析</div><div class="vn">Ngữ pháp trọng điểm · Phân biệt các điểm dễ nhầm lẫn</div></span><span class="mui">→</span></a>
-      <a class="bai-muc" href="5-de-tai-noi-on-tap-cuoi-khoa.html" data-u="T16_30"><span class="stt"><b>说</b>Nói</span>
+      <a class="bai-muc" href="OnTapTongHop_Bai16-30.html#luyen-tap" data-u="T16_30"><span class="stt"><b>练</b>Luyện tập</span>
+        <span><div class="hz" lang="zh">综合练习</div><div class="vn">Luyện tập tổng hợp · 6 phần, toàn Quyển 2</div></span><span class="mui">→</span></a>
+      <a class="bai-muc" href="5-de-tai-noi-on-tap-cuoi-khoa.html" data-u="T16_30"><span class="stt"><b>说</b>Luyện nói</span>
         <span><div class="hz" lang="zh">口语五题</div><div class="vn">5 đề tài luyện nói · Nghe &amp; nói theo · Bài nói mẫu</div></span><span class="mui">→</span></a>
     </div>
   </section>
