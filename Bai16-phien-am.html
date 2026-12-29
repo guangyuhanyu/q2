@@ -559,13 +559,26 @@ baiRuntime(document.getElementById("bai"),null);</script>
 <script id="gy-dapan-run">
 (function(){
 var KHO='gyq2-dapan';
-(function(){try{var m=/[#&]dapan=([0-9a-f]+)/.exec(location.hash);if(!m)return;if(m[1]==='0')localStorage.removeItem(KHO);else localStorage.setItem(KHO,m[1]);history.replaceState(null,'',location.pathname+location.search);}catch(e){}})();
+ var TIM='<svg class="gyTim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6C5.2 15.4 2.6 12 2.6 8.4 2.6 5.6 4.7 3.6 7.3 3.6c1.9 0 3.6 1 4.7 2.8 1.1-1.8 2.8-2.8 4.7-2.8 2.6 0 4.7 2 4.7 4.8 0 3.6-2.6 7-9.4 12.2z"/></svg>';
+function docLink(){try{var m=/[#&]dapan=([0-9a-f]+)/.exec(location.hash);if(!m)return;if(m[1]==='0')localStorage.removeItem(KHO);else localStorage.setItem(KHO,m[1]);history.replaceState(null,'',location.pathname+location.search);return m[1];}catch(e){}}
+docLink();
+window.addEventListener('hashchange',function(){if(docLink())location.reload();});
+function mayThay(){try{var s=JSON.parse(localStorage.getItem('gyq_auth')||'null');return !!(s&&s.refresh_token);}catch(e){return false;}}
+/* máy Thầy chưa có khoá: hiện nút trái tim để dán link 1 lần */
+function moi(){
+ if(!mayThay()||document.querySelector('.gyMoi'))return;
+ [].forEach.call(document.querySelectorAll('.bai h2'),function(h){
+  if(!/练/.test(h.textContent))return;
+  var b=document.createElement('button');b.type='button';b.className='gyB gyMoi';b.innerHTML=TIM+'<span>Mở đáp án</span>';
+  b.addEventListener('click',function(){var v=prompt('Thầy dán link đáp án (hoặc khóa) vào đây, chỉ cần 1 lần trên máy này:');if(v===null)return;var m=/([0-9a-f]{32})/.exec(v);if(!m){alert('Chưa đúng link đáp án, Thầy dán lại giúp em.');return;}localStorage.setItem(KHO,m[1]);location.reload();});
+  h.appendChild(b);});
+}
 async function mo(){
  var k=null;try{k=localStorage.getItem(KHO);}catch(e){}
- var el=document.getElementById('gy-dapan-data');if(!k||!/^[0-9a-f]{32}$/.test(k)||!el||!window.crypto||!crypto.subtle)return;
+ var el=document.getElementById('gy-dapan-data');if(!el||!window.crypto||!crypto.subtle)return;if(!k||!/^[0-9a-f]{32}$/.test(k)){moi();return;}
  try{var b=Uint8Array.from(atob(JSON.parse(el.textContent).e),function(c){return c.charCodeAt(0);}),kb=new Uint8Array(k.match(/../g).map(function(h){return parseInt(h,16);}));
   var key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
-  run(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))));}catch(e){}
+  run(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))));}catch(e){if(!document.querySelector('.gyB'))moi();}
 }
 function run(D){
  var L=document.querySelector('.bai')||document.body;if(L.__gyDA)return;L.__gyDA=1;
@@ -576,7 +589,7 @@ function run(D){
  all.forEach(function(h){if(h===start)on=true;if(on&&h.tagName==='H3')secs.push(h);});
  function nodesOf(h){var a=[],n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&!(n.classList&&n.classList.contains('gy-next'))){a.push(n);n=n.nextElementSibling;}return a;}
  function btn(txt,cls){var b=document.createElement('button');b.type='button';b.className='gyB'+(cls?' '+cls:'');b.innerHTML=TIM+(txt?'<span>'+txt+'</span>':'');b.setAttribute('aria-pressed','false');if(!txt)b.setAttribute('aria-label','Xem đáp án');return b;}
- var TIM='<svg class="gyTim" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6C5.2 15.4 2.6 12 2.6 8.4 2.6 5.6 4.7 3.6 7.3 3.6c1.9 0 3.6 1 4.7 2.8 1.1-1.8 2.8-2.8 4.7-2.8 2.6 0 4.7 2 4.7 4.8 0 3.6-2.6 7-9.4 12.2z"/></svg>';
+
  function bat(b,s){b.classList.toggle('on',s);b.setAttribute('aria-pressed',s?'true':'false');}
  function bind(b,u){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var s=!u.classList.contains('gyShow');u.classList.toggle('gyShow',s);bat(b,s);});}
  secs.forEach(function(h,k){
